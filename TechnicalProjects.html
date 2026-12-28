@@ -1,101 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="technical-page">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Technical Works</title>
-    <link rel="stylesheet" href="styler.css">
      
 </head>
 
 <body>
     
 
-    <style>
-
-        header {
-            background-color: #012b2a;
-            color: white;
-            padding: 20px;
-            position: fixed;
-            width: 100%;
-            box-sizing: border-box;
-            top: 0;
-            left: 0;
-            z-index: 1000;
-            border-bottom: 2px solid white;
-        }
-
-        header nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        #flipBtn {
-            background: #012b2a;      /* Same as header */
-            color: #012b2a;           /* Hidden text */
-            border: none;
-            padding: 8px 16px;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        #flipBtn:hover {
-            color: white;             /* Reveal on hover */
-        }
-
-        main {
-            background-color: #012b2a;
-            color: whitesmoke;
-            padding: 10px;
-            margin-top: 90px;         /* Prevent content under fixed header */
-            min-height: 100vh;
-        }
-
-        /* White mode */
-        body.flipped main {
-            background-color: white;
-            /* color: black; */
-        }
-        .keep-green {
-            color:  #012b2a;
-        }
-
-        body.flipped .keep-green {
-            color:  #012b2a;
-        }
-        body.flipped main h3 {
-            color:  #012b2a;
-        }
-
-    </style>
+    <link rel="stylesheet" href="css/style.css">
     <header>
         <nav>
-            <a href="index.html">Home</a>
+            <a href="index.html" class="home-link">Home</a>
             <button id="flipBtn">Flip</button>
 
         </nav>
     </header>
     <main>
         <h1>Technical Works</h1>
-        <p style="color: whitesmoke;"> In my years in University and before, I have explored the worlds designed by engineers and computer wizards. I enjoyed the mathematical applications in the scientific and real world modeling realms as well as more interpersonal applications. I have gravitated to real world problems and utilizing my intuition with data to model and understand processes that elevate our world to one which we intermingle harmoniously with each other and the planet. A challenging problem to shift mindsets, but through my developments in consulting and research I have grown comfortable with looking at interpersonal and envirnmental system data. I hope to find a realm of industry and research where I can further these passions of mine and help spread the word motivating a better future.  </p>
+        <p> In my years in University and before, I have explored the worlds designed by engineers and computer wizards. I enjoyed the mathematical applications in the scientific and real world modeling realms as well as more interpersonal applications. I have gravitated to real world problems and utilizing my intuition with data to model and understand processes that elevate our world to one which we intermingle harmoniously with each other and the planet. A challenging problem to shift mindsets, but through my developments in consulting and research I have grown comfortable with looking at interpersonal and envirnmental system data. I hope to find a realm of industry and research where I can further these passions of mine and help spread the word motivating a better future.  </p>
         
           <h2> Discussion around OECD's AI for Smart Cities </h2>
         <p1>
             I am super intersted in the development of Smart Cities, ranging from infrastructure, transportation, public health and community. I wanted to discuss these things with others! This is inspired by OECD's 2024 paper on AI for smart cities.
             <br/> 
                         <a href="https://smart-cities-discussion-oecd.vercel.app/" target="_blank">
-    <img src="Photos/oecd.png" alt="Desigining Forum to Speak!" style="width:300px; margin-top:10px;">
+    <img src="Photos/oecd.png" alt="Desigining Forum to Speak!" class="project-image">
                       </a>
 
         <h2> Machine Learning and Marker Tracking </h2>
         <p1>
             I have been working at the natural history museum in Paris where I have been testing machine learning models to track markers in xray videos! I got to present my project ideas at our Young Researchers Symposium.
             <br/> 
-              <a href="masters_thesis_saclai.pdf" target="_blank"> Masters Thesis Paper</a>
-                        <a href="TylerMarino_CJCMSPresentation.pdf" target="_blank">
-    <img src="Photos/Presentation-CJCMS.jpg" alt="Presentation at CJCMS" style="width:300px; margin-top:10px;">
+              <a href="pdfs/masters_thesis_saclai.pdf" target="_blank"> Masters Thesis Paper</a>
+                        <a href="pdfs/TylerMarino_CJCMSPresentation.pdf" target="_blank">
+    <img src="Photos/Presentation-CJCMS.jpg" alt="Presentation at CJCMS" class="project-image">
                       </a>
 
 
@@ -104,7 +45,7 @@
             Recently, Chicago made public their collection of air quality data in partnership with Clarity. I am very fond of this data from an spatial temporal perspective, especially when relating it to social, environmental and economic dynamics in and around urban form. I will be developing a series of studies to understand and model Chicago from my data forward perspective.
                        <br/> 
                         <a href="https://chicagoopendata.vercel.app/workspace" target="_blank">
-    <img src="Photos/Chicago-Air.jpg" alt="View on a not so good day" style="width:300px; margin-top:10px;">
+    <img src="Photos/Chicago-Air.jpg" alt="View on a not so good day" class="project-image">
                       </a>
 
             <!-- <h2> Recipes De Remi </h2>
@@ -112,7 +53,7 @@
             I have been working on a project with Madi in an attempt to get people to eat more whole ingredients and reduce food waste. The idea is to incorporate tracking of food, where to source ingredients and sharing of recipes!
                        <br/> 
                         <a href="https://recipederemi.vercel.app/" target="_blank">
-    <img src="Photos/RecipesDeRemi.png" alt="Page from the website" style="width:300px; margin-top:10px;">
+    <img src="Photos/RecipesDeRemi.png" alt="Page from the website" class="project-image">
                       </a> -->
                       
            <h2> Relevance </h2>
@@ -120,14 +61,14 @@
             I have been working on a project that is aimed at asking questions regarding current events and display answers to those who participate. There will be synthesis work of the historical responses. This is a component of a larger project called Laigthe. I work with Patrick Skaf on this. We started collaborating in the Fall of 2024
                        <br/> 
                         <a href="https://question-hour.vercel.app/" target="_blank">
-    <img src="Photos/QuestionHour.png" alt="Page from the website" style="width:300px; margin-top:10px;">
+    <img src="Photos/QuestionHour.png" alt="Page from the website" class="project-image">
                       </a>
 
         <h2>Long-term phenological change and responses to climatic variability in the San Francisco Estuary</h2>
         <p1>
                         Shortly after graduation, I officially joined with the UC Berekely Freshwater Lab as a Staff Research Associate in Data Science. I was tasked with carrying out a research project in conjunction with the project formerly stated. As I had the math and data experience necessary, my skills were used to take the ecological vision of 2 professors(Albert Ruhi and Stephanie Carlson) and a postdoc (Robert Fournier) and conduct mathematical analysis to understand long term trends in species populations and the relationships theses trends hold with environmental conditions.<br/> 
                       <a href="https://baydelta.shinyapps.io/Variable_Interactions_Mismatches/" target="_blank">
-    <img src="Photos/rshinyApp-MRFC.png" alt="Page from the website" style="width:300px; margin-top:10px;">
+    <img src="Photos/rshinyApp-MRFC.png" alt="Page from the website" class="project-image">
 </a>
                       
 
@@ -136,7 +77,7 @@ potential for future trophic mismatches</h2>
         <p1>
                         As a 4th Year undergraduate, I joined with the UC Berekely Freshwater Lab to design a interactive Data visualization app using Rshiny. This was associated with the paper with the same name as the project titled here. Please play around with the website and enjoy learning about SF Bay Ecosystem!<br/> 
                          <a href="https://baydelta.shinyapps.io/Fish-Zooplankton-Risk-Explorer/" target="_blank">
-    <img src="Photos/RshinyApp-FMRC.png" alt="Page from the website" style="width:300px; margin-top:10px;"> 
+    <img src="Photos/RshinyApp-FMRC.png" alt="Page from the website" class="project-image"> 
     </a>
                      
 
@@ -147,7 +88,7 @@ potential for future trophic mismatches</h2>
                         <a href="https://github.com/tcmarino8/This-Class-a-Treat/tree/main/FinalProjForGithub" target="_blank">Github for Delta Network Analysis</a>
                         <br/>
                         <a href="https://sites.google.com/berkeley.edu/deltanetworkswithtyler-ab/home" target="_blank">
-    <img src="Photos/DeltaNetworkProject.png" alt="Page from the website" style="width:300px; margin-top:10px;"> 
+    <img src="Photos/DeltaNetworkProject.png" alt="Page from the website" class="project-image"> 
         </a>
                         
 
@@ -157,7 +98,7 @@ potential for future trophic mismatches</h2>
                         Being that I am an avid skiier and very conscious about the affects of climate change on our mountain regions with respect to snow fall, rain on snow events, and other factors that may lead to detrimental events for our natural landscape, during the course: Time Series Analysis for Ecological and Environmental data I conducted the following research.<br/> I located and wrangled relational data sets I found that yielded information on weather patterns and snow depth at several locations in the Sierra Nevada mountain range. Using various analysis methods, AB testing, descriptive statistic analysis, etc. I was able to refine my data to input it into a Mutlivariate Autoregressive Model using the R MARSS package. I had a timeframe of about 10 years including two El Nino years. El Nino is important to note as typically it is accompanied by warmer weather and more rain events. I thought that this was valuable to study as with the climate evolution, we are trending towards warmer weather which leads to less snow and more rain when we do have storms in the sierras. I was looking to analyze the covariate effects of snow pack, temperature and rainfall on soil moisture at several depths at a fixed location in the sierras. It was important to note that the data for soil moisture and snow, temperature and rain were collected at different locations, so a function would need to be applied to transform the data to the "same" domain. Below you will see a link to the presentation I gave, the journal entry I wrote as well as the github containing all my code and other important information and data. <br/>
                         <a href="https://github.com/tcmarino8/EcologyTSA/blob/main/Final%20Project%20ESPM174A%20Presentation.pptx" target="_blank">Presentation from Research</a>  <br/>
                         <a href="https://github.com/tcmarino8/EcologyTSA/blob/main/ESPM174A_FinalProject_Marino.pdf" target="_blank">
-                            <img src="Photos/SoilMoistureFigures.png" alt="Page from the website" style="width:300px; margin-top:10px;">   <br/>                     
+                            <img src="Photos/SoilMoistureFigures.png" alt="Page from the website" class="project-image">   <br/>                     
                         <a href="https://github.com/tcmarino8/EcologyTSA/tree/main" target="_blank">Github(see zip folder for data and all other information)</a>
 
 

@@ -1,0 +1,472 @@
+p,
+p1 {
+    line-height: 1.6;
+}
+
+header nav a.home-link {
+    font-size: 2rem;
+    color: orange;
+    text-decoration: none;
+}
+
+header nav a.home-link::before {
+    content: "\1F517";
+    font-size: 0.9em;
+    display: inline-block;
+}
+
+@scope (html.index-page) {
+/* General Styles */
+body {
+    background: #012b2a;
+    color: #e6e6e6;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 4.5vw;
+}
+
+header nav {
+    margin-top: 10px;
+}
+
+header nav a {
+    font-size: 1.5vw;
+    margin: 0 10px;
+    text-decoration: none;
+    color: #e6e6e6;
+}
+
+p {
+    padding: top 10px;
+    padding: left 10px;
+}
+
+/* Profile Section */
+.profile {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.profile img {
+    max-width: 15%;
+    height: auto;
+}
+
+.clock-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.top-left-link {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 2rem;
+    color: white;
+    text-decoration: none;
+}
+
+.bottom-left-link {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-size: 2rem;
+    color: white;
+    text-decoration: none;
+}
+
+.bottom-right-link {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 2rem;
+    color: white;
+    text-decoration: none;
+}
+
+.top-right-link {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 2rem;
+    color: white;
+    text-decoration: none;
+}
+
+/* 1. Remove default link colors and styles across all states */
+a,
+a:link,
+a:visited,
+a:hover,
+a:active {
+    color: inherit;
+}
+
+/* Media Queries for Responsive Design */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 6vw;
+    }
+
+    header nav a {
+        font-size: 4vw;
+    }
+
+    .profile img {
+        max-width: 30%;
+    }
+
+    .top-left-link,
+    .top-right-link,
+    .bottom-left-link,
+    .bottom-right-link {
+        font-size: 1.25rem;
+    }
+
+    .top-left-link,
+    .top-right-link {
+        top: 6px;
+    }
+
+    .bottom-left-link,
+    .bottom-right-link {
+        bottom: 6px;
+    }
+}
+}
+
+@scope (html.about-page) {
+    h1 { color: #ffffff; }
+    p { color: #ffffff; }
+    :scope { background:  #012b2a; }
+    a, a:link, a:visited, a:hover, a:active { color: orange; }
+    a::before { content: "\1F517"; font-size: 0.9em; display: inline-block; }
+    .box-container { background-color: #000000; padding: 2px; margin: 2px; position: relative; }
+    .box-container:first-child(0) { position: absolute; top: 0px; left: 0px; }
+    body { margin: 0; color: whitesmoke; }
+    header {
+        background-color: #012b2a;
+        color: white;
+        padding: 20px;
+        position: fixed;
+        width: 100%;
+        box-sizing: border-box;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+        border-bottom: 2px solid white;
+    }
+    nav a { margin-right: 15px; color: white; text-decoration: none; font-size: 2rem; }
+    main { background-color: #012b2a; color: white; margin-top: 80px; padding: 20px; }
+    .container { display: flex; }
+    .container img { flex: 0 0 auto; margin-right: 20px; max-width: 30%; height: auto; }
+    .container p { flex: 1 1 auto; overflow-wrap: anywhere; }
+    .image-row { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; width: 100%; }
+    .image-row img { width: min(200px, 28vw); height: auto; }
+    .about-content { flex-direction: column; align-items: center; }
+    @media (max-width: 768px) {
+        main { padding: 16px; }
+        .image-row { gap: 12px; }
+        .image-row img { width: min(170px, 40vw); }
+    }
+}
+@scope (html.creative-page) {
+h1 {color: #ffffff}
+p {color: #ffffff;}
+:scope {background:  #012b2a}
+
+/* 1. Remove default link colors and styles across all states */
+a, 
+a:link, 
+a:visited, 
+a:hover, 
+a:active {
+    color:  orange            /* Inherits the exact text color of its parent container */
+}
+
+/* 2. Automatically prepend the link symbol to every link */
+a::before {
+    content: "\1F517";            /* Inserts the emoji/symbol and a space before the link text */
+    font-size: 0.9em;          /* Opt: Adjusts the symbol size slightly to match text flow */
+    display: inline-block;
+}
+.box-container {
+  background-color: /*transparent*/ #000000;
+  /*border: 1px solid #ccc;*/
+  padding: 2px;
+  margin: 2px;
+  /* Add other styles as desired */
+}
+.box-container {
+  position: relative;
+  /* Other styles */
+}
+
+.box-container:first-child(0) {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  /* Other styles */
+}
+
+header {
+            background-color: #012b2a;
+            color: whitesmoke;
+            padding: 10px;
+            position: relative;
+            box-sizing: border-box;
+            border-bottom: 2px solid white;
+
+        }
+        nav a {
+            margin-right: 15px;
+            color: whitesmoke;
+            text-decoration: none;
+            font-size: 2rem;
+        }
+
+        main {
+            background-color: #012b2a;
+            color: whitesmoke;
+            padding: 10px;
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .figure {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .figure img,
+        .figure video {
+            display: block;
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            margin: 10px auto 0;
+        }
+
+        .video-link {
+            display: block;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .figure figcaption {
+            margin-top: 10px;
+            font-size: 1rem;
+            color: #e6e6e6;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 12px;
+            }
+        }
+
+.creative-text { color: whitesmoke; }
+}
+
+@scope (html.technical-page) {
+h1 {color: #ffffff}
+p {color: #ffffff;}
+:scope {background:  #012b2a}
+
+/* 1. Remove default link colors and styles across all states */
+a, 
+a:link, 
+a:visited, 
+a:hover, 
+a:active {
+    color:  orange            /* Inherits the exact text color of its parent container */
+}
+
+/* 2. Automatically prepend the link symbol to every link */
+a::before {
+    content: "\1F517";            /* Inserts the emoji/symbol and a space before the link text */
+    font-size: 0.9em;          /* Opt: Adjusts the symbol size slightly to match text flow */
+    display: inline-block;
+}
+.box-container {
+  background-color: /*transparent*/ #000000;
+  /*border: 1px solid #ccc;*/
+  padding: 2px;
+  margin: 2px;
+  /* Add other styles as desired */
+}
+.box-container {
+  position: relative;
+  /* Other styles */
+}
+
+.box-container:first-child(0) {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  /* Other styles */
+}
+
+body {
+            color: whitesmoke
+        }
+
+        header {
+            background-color: #012b2a;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            width: 100%;
+            box-sizing: border-box;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            border-bottom: 2px solid white;
+        }
+
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #flipBtn {
+            background: #012b2a;      /* Same as header */
+            color: #012b2a;           /* Hidden text */
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        #flipBtn:hover {
+            color: white;             /* Reveal on hover */
+        }
+
+        main {
+            background-color: #012b2a;
+            color: whitesmoke;
+            padding: 10px;
+            margin-top: 90px;         /* Prevent content under fixed header */
+            min-height: 100vh;
+        }
+
+        /* White mode */
+        body.flipped main {
+            background-color: white;
+            /* color: black; */
+    
+        }
+        .keep-green {
+            color:  #012b2a;
+        }
+
+        body.flipped .keep-green {
+            color:  #012b2a;
+        }
+        body.flipped main h3 {
+            color:  #012b2a;
+        }
+
+.project-image { width:300px; margin-top:10px; }
+}
+
+@scope (html.spots-page) {
+header {
+            background-color: #012b2a;
+            color: white;
+            padding: 20px;
+            position: fixed;
+            width: 100%;
+            box-sizing: border-box;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        header a {
+            font-size: 2rem;
+            color: white;
+            text-decoration: none;
+        }
+        main{
+            background-color: #012b2a;
+            color: whitesmoke;
+            padding: 10px;
+            position: relative;
+        }
+
+        #map {
+            height: 95vh;
+            width: 100%;
+        }
+
+.spot-popup-image { max-width: 200px; max-height: 200px; }
+}
+
+@scope (html.aqi-page) {
+#map_dc7f39ad916b481fa6b9c04f836d3bfc {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+
+:scope, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+
+.aqi-popup-content { width: 100.0%; height: 100.0%; }
+}
+
+@scope (html.internal-page) {
+body {background-color: gray;}
+h1 {color: black;}
+p {color: black;}
+}
