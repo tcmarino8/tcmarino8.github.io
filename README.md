@@ -52,10 +52,11 @@ Keep `index.html` in the configured publishing root and commit the asset folders
 - Ensure script and stylesheet references remain correct when renaming/moving files.
 
 ### Technical Orbit Showcase
-- `TechnicalProjects.html` currently uses a single flat orbit visualization (`orbit/flat/flat.js`) while graph-style alternatives are being explored.
-- Project content comes from `orbit/data/projects.json` (8 active technical projects).
+- `TechnicalProjects.html` now supports two active visualization modes: Flat Orbit and Graph (Beta).
+- Project content comes from `orbit/data/projects.json` (now including WaveTracking OPAL).
 - Active renderer files:
 	- `orbit/flat/flat.js` + `orbit/flat/flat.css`
+- `orbit/graph/graph.js` + `orbit/graph/graph.css` power a Neo4j-inspired connected-node mode.
 - Inactive prototypes kept for future workshop:
 	- `orbit/pseudo-3d/pseudo-3d.js` + `orbit/pseudo-3d/pseudo-3d.css`
 	- `orbit/true-3d/true-3d.js` + `orbit/true-3d/true-3d.css`

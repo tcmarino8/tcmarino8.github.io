@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="orbit/orbit.css">
     <link rel="stylesheet" href="orbit/shared/modal.css">
     <link rel="stylesheet" href="orbit/flat/flat.css">
+    <link rel="stylesheet" href="orbit/graph/graph.css">
 </head>
 
 <body>
@@ -32,7 +33,10 @@
             </p>
 
             <section class="orbit-controls" aria-label="Orbit controls">
-                <p class="orbit-mode-note">Flat orbit mode active</p>
+                <div class="mode-toggle" role="radiogroup" aria-label="Orbit visualization mode">
+                    <button type="button" data-orbit-mode="flat" role="radio" aria-checked="true">Flat Orbit</button>
+                    <button type="button" data-orbit-mode="graph" role="radio" aria-checked="false">Graph (Beta)</button>
+                </div>
                 <button id="orbitPauseBtn" type="button" aria-pressed="false">Pause Orbit Motion</button>
             </section>
 
@@ -40,7 +44,7 @@
 
             <section class="orbit-viewport" aria-label="Technical projects in orbital display">
                 <div id="orbitScene" class="orbit-scene orbit-mode-flat"></div>
-                <div id="orbitCenterClock" class="orbit-center orbit-clock clock" data-analog-clock>
+                <!-- <div id="orbitCenterClock" class="orbit-center orbit-clock clock" data-analog-clock>
                     <div class="outer-clock-face">
                         <div class="marking marking-one"></div>
                         <div class="marking marking-two"></div>
@@ -54,7 +58,7 @@
                             <div class="hour-marking"></div>
                             <div class="minute-marking"></div>
                         </div>
-                    </div>
+                    </div> -->
                 </div>
             </section>
 
@@ -76,11 +80,12 @@
                     <li><a href="https://baydelta.shinyapps.io/Fish-Zooplankton-Risk-Explorer/" target="_blank" rel="noopener noreferrer">Fish-Zooplankton Risk Explorer</a></li>
                     <li><a href="https://github.com/tcmarino8/This-Class-a-Treat/tree/main/FinalProjForGithub" target="_blank" rel="noopener noreferrer">Bay Delta Network Analysis</a></li>
                     <li><a href="https://github.com/tcmarino8/EcologyTSA/tree/main" target="_blank" rel="noopener noreferrer">Soil Moisture Analysis</a></li>
+                    <li><a href="https://wavetracking-opal.vercel.app/" target="_blank" rel="noopener noreferrer">WaveTracking OPAL</a></li>
                 </ul>
             </noscript>
         </section>
     </main>
 
-    <script type="module" src="orbit/orbit.js?v=20261229-flat"></script>
+    <script type="module" src="orbit/orbit.js?v=20261229-wave2"></script>
 </body>
 </html>

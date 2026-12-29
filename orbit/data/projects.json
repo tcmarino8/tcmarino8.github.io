@@ -184,5 +184,24 @@
         "url": "https://github.com/tcmarino8/EcologyTSA/blob/main/ESPM174A_FinalProject_Marino.pdf"
       }
     ]
+  },
+  {
+    "id": "wavetracking-opal",
+    "title": "WaveTracking OPAL",
+    "shortDescription": "Interactive technical work focused on wave-tracking concepts and exploratory visualization workflows.",
+    "image": "orbit/assets/wavetracking-opal.svg",
+    "imageAlt": "WaveTracking OPAL project card",
+    "orbit": 3,
+    "preview": {
+      "type": "iframe",
+      "url": "https://wavetracking-opal.vercel.app/"
+    },
+    "links": [
+      {
+        "label": "Open Project",
+        "url": "https://wavetracking-opal.vercel.app/",
+        "primary": true
+      }
+    ]
   }
 ]

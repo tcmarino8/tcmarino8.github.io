@@ -1,9 +1,16 @@
 import { createFlatRenderer } from './flat/flat.js';
+import { createGraphRenderer } from './graph/graph.js';
 import { createOrbitModal } from './shared/modal.js';
 import { projectLookup } from './shared/renderer-utils.js';
 import { createAnalogClock } from '../javascript/index-clock.js';
 
+const MODE_FACTORIES = {
+  flat: createFlatRenderer,
+  graph: createGraphRenderer
+};
+
 const state = {
+  mode: 'flat',
   paused: false,
   interactionPause: false,
   projects: [],
@@ -25,16 +32,24 @@ function readAngles(now) {
   };
 };
 
+function setModeButtons(activeMode) {
+  document.querySelectorAll('[data-orbit-mode]').forEach((button) => {
+    const selected = button.dataset.orbitMode === activeMode;
+    button.setAttribute('aria-checked', String(selected));
+  });
+}
+
 function mountRenderer(sceneElement) {
   if (state.renderer) {
     state.renderer.destroy();
     state.renderer = null;
   }
 
-  sceneElement.classList.remove('orbit-mode-pseudo-3d', 'orbit-mode-true-3d');
-  sceneElement.classList.add('orbit-mode-flat');
+  const rendererFactory = MODE_FACTORIES[state.mode] || createFlatRenderer;
+  sceneElement.classList.remove('orbit-mode-flat', 'orbit-mode-graph', 'orbit-mode-pseudo-3d', 'orbit-mode-true-3d');
+  sceneElement.classList.add(`orbit-mode-${state.mode}`);
 
-  state.renderer = createFlatRenderer(sceneElement, state.projects, (projectId, triggerElement) => {
+  state.renderer = rendererFactory(sceneElement, state.projects, (projectId, triggerElement) => {
     state.modal.openModal(projectId, triggerElement);
   });
 }
@@ -45,16 +60,48 @@ function animate(sceneElement, statusElement) {
   if (state.renderer && !isPaused) {
     const angles = readAngles(new Date());
     state.renderer.render(angles);
-    statusElement.textContent = 'Flat mode. Animation running.';
+    statusElement.textContent = `${state.mode === 'graph' ? 'Graph (Beta)' : 'Flat'} mode. Animation running.`;
   } else if (state.renderer) {
     const angles = readAngles(new Date());
     state.renderer.render(angles);
     statusElement.textContent = state.interactionPause
-      ? 'Flat mode. Motion paused for selection.'
-      : 'Flat mode. Animation paused.';
+      ? `${state.mode === 'graph' ? 'Graph (Beta)' : 'Flat'} mode. Motion paused for selection.`
+      : `${state.mode === 'graph' ? 'Graph (Beta)' : 'Flat'} mode. Animation paused.`;
   }
 
   state.rafId = requestAnimationFrame(() => animate(sceneElement, statusElement));
+}
+
+function wireModeControls(sceneElement) {
+  const buttons = Array.from(document.querySelectorAll('[data-orbit-mode]'));
+  if (!buttons.length) {
+    return;
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      state.mode = button.dataset.orbitMode;
+      setModeButtons(state.mode);
+      mountRenderer(sceneElement);
+    });
+
+    button.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') {
+        return;
+      }
+
+      event.preventDefault();
+      const currentIndex = buttons.indexOf(button);
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      const nextIndex = (currentIndex + direction + buttons.length) % buttons.length;
+      const nextButton = buttons[nextIndex];
+
+      state.mode = nextButton.dataset.orbitMode;
+      setModeButtons(state.mode);
+      mountRenderer(sceneElement);
+      nextButton.focus();
+    });
+  });
 }
 
 function wirePauseButton(pauseButton) {
@@ -147,14 +194,14 @@ function wireFlipButton() {
 }
 
 async function loadProjects() {
-  const response = await fetch('orbit/data/projects.json');
+  const response = await fetch('orbit/data/projects.json?v=20261229-wave1');
   if (!response.ok) {
     throw new Error('Unable to load project data');
   }
 
   const projects = await response.json();
-  if (!Array.isArray(projects) || projects.length !== 8) {
-    throw new Error('Project dataset must contain 8 items');
+  if (!Array.isArray(projects) || projects.length < 1) {
+    throw new Error('Project dataset must contain at least one item');
   }
 
   return projects;
@@ -177,8 +224,10 @@ async function initOrbit() {
 
     wireFlipButton();
     wirePauseButton(pauseButton);
+    wireModeControls(sceneElement);
     wirePlanetKeyboard(sceneElement);
     wireProjectList(listElement);
+    setModeButtons(state.mode);
 
     mountRenderer(sceneElement);
     animate(sceneElement, statusElement);

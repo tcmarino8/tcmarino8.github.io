@@ -1,0 +1,28 @@
+html.technical-page .orbit-scene.orbit-mode-graph .graph-links-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+html.technical-page .orbit-scene.orbit-mode-graph .graph-link {
+  stroke-linecap: round;
+}
+
+html.technical-page .orbit-scene.orbit-mode-graph .graph-link-center {
+  stroke: rgba(230, 230, 230, 0.35);
+  stroke-width: 1.2;
+}
+
+html.technical-page .orbit-scene.orbit-mode-graph .graph-link-triangle {
+  stroke: rgba(214, 108, 23, 0.46);
+  stroke-width: 1.8;
+}
+
+html.technical-page .orbit-scene.orbit-mode-graph .graph-node {
+  box-shadow: 0 0 0 2px rgba(230, 230, 230, 0.5), 0 0 18px rgba(214, 108, 23, 0.3);
+}
+
+html.technical-page .orbit-scene.orbit-mode-graph .graph-node:hover,
+html.technical-page .orbit-scene.orbit-mode-graph .graph-node:focus-visible {
+  box-shadow: 0 0 0 3px rgba(230, 230, 230, 0.88), 0 0 24px rgba(214, 108, 23, 0.48);
+}

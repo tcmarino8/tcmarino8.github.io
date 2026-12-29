@@ -42,9 +42,9 @@ export function buildOrbitMeta(sceneElement) {
   const centerY = height / 2;
 
   const radii = [
-    minSide * 0.21,
-    minSide * 0.32,
-    minSide * 0.43
+    minSide * 0.18,
+    minSide * 0.28,
+    minSide * 0.39
   ];
 
   return { centerX, centerY, radii, width, height, minSide };
