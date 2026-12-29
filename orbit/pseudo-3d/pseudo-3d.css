@@ -1,0 +1,10 @@
+html.technical-page .orbit-scene.orbit-mode-pseudo-3d .orbit-ring {
+  border-radius: 50%;
+  border: 1px dashed rgba(230, 230, 230, 0.35);
+  transform: rotateX(60deg);
+  transform-style: preserve-3d;
+}
+
+html.technical-page .orbit-scene.orbit-mode-pseudo-3d .orbit-planet {
+  transition: transform 120ms linear, opacity 120ms linear;
+}

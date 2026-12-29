@@ -1,0 +1,9 @@
+html.technical-page .orbit-scene.orbit-mode-flat .orbit-ring {
+  border-radius: 50%;
+  border: 1px dashed rgba(230, 230, 230, 0.45);
+}
+
+html.technical-page .orbit-scene.orbit-mode-flat .orbit-planet {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}

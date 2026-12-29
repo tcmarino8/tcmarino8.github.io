@@ -7,6 +7,7 @@ A static personal website with multiple pages (About, Creative Works, Technical 
 - `About.html` — About me
 - `CreativeWorks.html` — Creative works / portfolio
 - `TechnicalProjects.html` — Technical projects
+- `orbit/` — Orbit showcase data, renderers, modal, and docs for Technical Works
 - `javascript/` — Clock scripts
 - `Spots.html` — Public map of places; loads data from `spots.json`
 - `spots.json` — Data store for the map spots
@@ -47,7 +48,28 @@ Keep `index.html` in the configured publishing root and commit the asset folders
 
 ### Clock
 - `index.html` uses `javascript/index-clock.js` and `css/style-clock.css` for clock logic and visuals.
+- `javascript/index-clock.js` now exposes reusable clock initialization so the Technical Works page can run a smaller mirrored clock.
 - Ensure script and stylesheet references remain correct when renaming/moving files.
+
+### Technical Orbit Showcase
+- `TechnicalProjects.html` currently uses a single flat orbit visualization (`orbit/flat/flat.js`) while graph-style alternatives are being explored.
+- Project content comes from `orbit/data/projects.json` (8 active technical projects).
+- Active renderer files:
+	- `orbit/flat/flat.js` + `orbit/flat/flat.css`
+- Inactive prototypes kept for future workshop:
+	- `orbit/pseudo-3d/pseudo-3d.js` + `orbit/pseudo-3d/pseudo-3d.css`
+	- `orbit/true-3d/true-3d.js` + `orbit/true-3d/true-3d.css`
+- Shared runtime pieces:
+	- `orbit/shared/modal.js` + `orbit/shared/modal.css`
+	- `orbit/shared/renderer-utils.js`
+	- `orbit/orbit.css` for page-level orbit layout and controls
+- Orbit speeds are synchronized to clock-like motion:
+	- Inner orbit: one revolution every 60 seconds
+	- Middle orbit: one revolution every 60 minutes
+	- Outer orbit: one revolution every 12 hours
+- Preview behavior in modals is configured per project (`preview.type` in JSON). Some external pages may block embedding; image fallback remains available.
+- Full implementation and maintenance notes live in `orbit/docs/planetary-projects-display.md`.
+- Neo4j-style graph-inspired brainstorm notes live in `orbit/docs/graph-visualization-brainstorm.md`.
 
 ### Styling & Conventions
 - Prefer relative links between pages (e.g., `About.html`, `Spots.html`).
@@ -63,6 +85,7 @@ Keep `index.html` in the configured publishing root and commit the asset folders
 - JSON/Fetch issues: serve via HTTP (see Local Development) and check console errors.
 - Broken media: confirm files exist in `Photos/` and paths are correct.
 - 404s on GitHub Pages: ensure file names and links match exactly (including case).
+- Orbit page not loading: check browser console for module path errors and ensure `orbit/data/projects.json` is valid JSON.
 
 ### License
 See `LICENSE` for terms.

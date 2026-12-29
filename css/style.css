@@ -388,7 +388,7 @@ body {
         /* White mode */
         body.flipped main {
             background-color: white;
-            /* color: black; */
+            color: #012b2a;
     
         }
         .keep-green {
@@ -401,8 +401,6 @@ body {
         body.flipped main h3 {
             color:  #012b2a;
         }
-
-.project-image { width:300px; margin-top:10px; }
 }
 
 @scope (html.spots-page) {

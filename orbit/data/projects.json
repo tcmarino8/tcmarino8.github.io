@@ -1,0 +1,188 @@
+[
+  {
+    "id": "oecd-smart-cities",
+    "title": "Discussion around OECD's AI for Smart Cities",
+    "shortDescription": "A discussion forum inspired by OECD's 2024 paper on AI for smart cities, focused on infrastructure, transportation, public health, and community conversations.",
+    "image": "Photos/oecd.png",
+    "imageAlt": "OECD smart cities discussion forum",
+    "orbit": 1,
+    "preview": {
+      "type": "iframe",
+      "url": "https://smart-cities-discussion-oecd.vercel.app/"
+    },
+    "links": [
+      {
+        "label": "Open Project",
+        "url": "https://smart-cities-discussion-oecd.vercel.app/",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "ml-marker-tracking",
+    "title": "Machine Learning and Marker Tracking",
+    "shortDescription": "Work from the Natural History Museum in Paris exploring machine learning models to track markers in x-ray videos, presented at a young researchers symposium.",
+    "image": "Photos/Presentation-CJCMS.jpg",
+    "imageAlt": "Marker tracking presentation",
+    "orbit": 1,
+    "preview": {
+      "type": "image"
+    },
+    "links": [
+      {
+        "label": "CJCMS Presentation",
+        "url": "pdfs/TylerMarino_CJCMSPresentation.pdf",
+        "primary": true
+      },
+      {
+        "label": "Masters Thesis Paper",
+        "url": "pdfs/masters_thesis_saclai.pdf"
+      }
+    ]
+  },
+  {
+    "id": "chicago-aqi",
+    "title": "Chicago AQI Analysis",
+    "shortDescription": "Spatial-temporal analysis of Chicago's public air quality dataset to study social, environmental, and economic patterns around urban form.",
+    "image": "Photos/Chicago-Air.jpg",
+    "imageAlt": "Chicago air quality project view",
+    "orbit": 1,
+    "preview": {
+      "type": "iframe",
+      "url": "https://chicagoopendata.vercel.app/workspace"
+    },
+    "links": [
+      {
+        "label": "Open Project",
+        "url": "https://chicagoopendata.vercel.app/workspace",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "question-hour",
+    "title": "Relevance (Question Hour)",
+    "shortDescription": "A current-events participation project where users ask and answer questions, with historical response synthesis as part of the larger Laigthe effort.",
+    "image": "Photos/QuestionHour.png",
+    "imageAlt": "Question Hour project",
+    "orbit": 2,
+    "preview": {
+      "type": "iframe",
+      "url": "https://question-hour.vercel.app/"
+    },
+    "links": [
+      {
+        "label": "Open Project",
+        "url": "https://question-hour.vercel.app/",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "phenology-variable-interactions",
+    "title": "Long-term Phenological Change in the SF Estuary",
+    "shortDescription": "Research with UC Berkeley Freshwater Lab analyzing long-term species and environmental trends to understand climatic variability and potential mismatches.",
+    "image": "Photos/rshinyApp-MRFC.png",
+    "imageAlt": "Phenological change explorer",
+    "orbit": 2,
+    "preview": {
+      "type": "iframe",
+      "url": "https://baydelta.shinyapps.io/Variable_Interactions_Mismatches/"
+    },
+    "links": [
+      {
+        "label": "Open Project",
+        "url": "https://baydelta.shinyapps.io/Variable_Interactions_Mismatches/",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "fish-zooplankton-risk",
+    "title": "Phenology-informed Decline Risk of Estuarine Fishes and Prey",
+    "shortDescription": "An interactive R Shiny data visualization app linked to research on fish and zooplankton dynamics in the San Francisco Bay ecosystem.",
+    "image": "Photos/RshinyApp-FMRC.png",
+    "imageAlt": "Fish zooplankton risk explorer",
+    "orbit": 2,
+    "preview": {
+      "type": "iframe",
+      "url": "https://baydelta.shinyapps.io/Fish-Zooplankton-Risk-Explorer/"
+    },
+    "links": [
+      {
+        "label": "Open Project",
+        "url": "https://baydelta.shinyapps.io/Fish-Zooplankton-Risk-Explorer/",
+        "primary": true
+      }
+    ]
+  },
+  {
+    "id": "bay-delta-network",
+    "title": "Bay Delta Network Analysis",
+    "shortDescription": "A UC Berkeley urban systems project using NetworkX, OSMNX, and geospatial clustering to model connectivity and risk in California's Bay Delta water system.",
+    "image": "Photos/DeltaNetworkProject.png",
+    "imageAlt": "Bay Delta network analysis",
+    "orbit": 3,
+    "preview": {
+      "type": "image"
+    },
+    "links": [
+      {
+        "label": "Github for Delta Network Analysis",
+        "url": "https://github.com/tcmarino8/This-Class-a-Treat/tree/main/FinalProjForGithub",
+        "primary": true
+      },
+      {
+        "label": "Project Site",
+        "url": "https://sites.google.com/berkeley.edu/deltanetworkswithtyler-ab/home"
+      }
+    ]
+  },
+  {
+    "id": "soil-moisture",
+    "title": "Soil Moisture Analysis in the Sierra Nevadas",
+    "shortDescription": "Time-series ecological modeling work on snowpack, temperature, rainfall, and soil moisture relationships under warming conditions and El Niño variability.",
+    "image": "Photos/SoilMoistureFigures.png",
+    "imageAlt": "Soil moisture analysis figures",
+    "orbit": 3,
+    "preview": {
+      "type": "image"
+    },
+    "details": {
+      "qaTitle": "Additional Q&A",
+      "qaItems": [
+        {
+          "question": "Describe an ML idea you were initially excited about but later decided was wrong or unimportant. What changed your mind?",
+          "answer": "I was motivated to build a spatial-temporal interpolation model for freshwater ecology research and initially believed ST-Graph Neural Networks were necessary. Under scientific deadlines and limited training bandwidth, spline and localized linear regression models with domain-specific metrics met lab needs more effectively."
+        },
+        {
+          "question": "Describe a time when you took initiative outside your core role. What value did you add?",
+          "answer": "I participated in the EchoTech Connect series while working as a research associate, which expanded my perspective on user-facing data visualization. That directly led to interactive apps supporting current and upcoming research papers."
+        },
+        {
+          "question": "How could better accuracy fail to translate into more useful forecasts for a weather model?",
+          "answer": "If improved accuracy introduces critical delays, forecast usefulness can collapse in emergency response settings. Timeliness can matter more than marginal precision when evacuation windows are narrow."
+        },
+        {
+          "question": "Describe a time you changed how you use LLMs in your work.",
+          "answer": "I moved from general conversational tools to workflow-integrated coding tools where I could choose models and retain tighter control of implementation quality. The key lesson was ownership: faster building still requires disciplined validation and correction."
+        }
+      ]
+    },
+    "links": [
+      {
+        "label": "Github Repository",
+        "url": "https://github.com/tcmarino8/EcologyTSA/tree/main",
+        "primary": true
+      },
+      {
+        "label": "Presentation",
+        "url": "https://github.com/tcmarino8/EcologyTSA/blob/main/Final%20Project%20ESPM174A%20Presentation.pptx"
+      },
+      {
+        "label": "Paper",
+        "url": "https://github.com/tcmarino8/EcologyTSA/blob/main/ESPM174A_FinalProject_Marino.pdf"
+      }
+    ]
+  }
+]

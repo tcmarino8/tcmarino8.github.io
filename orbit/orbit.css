@@ -1,0 +1,155 @@
+html.technical-page .orbit-showcase {
+  display: grid;
+  gap: 1rem;
+}
+
+html.technical-page .orbit-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+html.technical-page .orbit-mode-note {
+  margin: 0;
+}
+
+html.technical-page .mode-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+html.technical-page .mode-toggle button,
+html.technical-page #orbitPauseBtn,
+html.technical-page .orbit-project-list button {
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  background: transparent;
+  color: #e6e6e6;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+html.technical-page .mode-toggle button[aria-checked="true"] {
+  background: #e6e6e6;
+  color: #012b2a;
+}
+
+html.technical-page .orbit-viewport {
+  position: relative;
+  width: min(92vw, 58rem);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  border: 1px solid rgba(230, 230, 230, 0.4);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+html.technical-page .orbit-scene {
+  position: absolute;
+  inset: 0;
+}
+
+html.technical-page .orbit-ring {
+  position: absolute;
+  pointer-events: none;
+}
+
+html.technical-page .orbit-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 60;
+}
+
+html.technical-page .orbit-clock {
+  width: 12rem;
+  height: 12rem;
+}
+
+html.technical-page .orbit-planet {
+  position: absolute;
+  width: clamp(52px, 8.8vw, 100px);
+  height: clamp(52px, 8.8vw, 100px);
+  border: 2px solid #e6e6e6;
+  border-radius: 50%;
+  padding: 0;
+  overflow: hidden;
+  background: #001f1f;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+html.technical-page .orbit-planet img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+html.technical-page .orbit-planet:focus-visible {
+  outline: 3px solid #e6e6e6;
+  outline-offset: 3px;
+}
+
+html.technical-page .orbit-status {
+  margin: 0;
+  text-align: center;
+}
+
+html.technical-page .orbit-project-list {
+  border: 1px solid rgba(230, 230, 230, 0.5);
+  border-radius: 10px;
+  padding: 0.6rem;
+}
+
+html.technical-page .orbit-project-list ul {
+  margin: 0.6rem 0 0;
+  padding-left: 1rem;
+}
+
+html.technical-page .orbit-project-list li {
+  margin: 0.4rem 0;
+}
+
+html.technical-page .orbit-project-list button {
+  width: 100%;
+  text-align: left;
+}
+
+html.technical-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+html.technical-page body.flipped .mode-toggle button,
+html.technical-page body.flipped #orbitPauseBtn,
+html.technical-page body.flipped .orbit-project-list button {
+  color: #012b2a;
+  border-color: #012b2a;
+}
+
+html.technical-page body.flipped .mode-toggle button[aria-checked="true"] {
+  background: #012b2a;
+  color: #e6e6e6;
+}
+
+@media (max-width: 768px) {
+  html.technical-page .orbit-clock {
+    width: 8rem;
+    height: 8rem;
+  }
+
+  html.technical-page .orbit-controls {
+    align-items: stretch;
+  }
+}

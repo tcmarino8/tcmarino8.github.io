@@ -1,0 +1,26 @@
+html.technical-page .orbit-scene.orbit-mode-true-3d {
+  perspective: 1300px;
+  transform-style: preserve-3d;
+}
+
+html.technical-page .orbit-scene.orbit-mode-true-3d .orbit-ring {
+  transform-style: preserve-3d;
+  border-radius: 50%;
+  border: 1px dashed rgba(230, 230, 230, 0.35);
+}
+
+html.technical-page .orbit-scene.orbit-mode-true-3d .orbit-ring[data-orbit="1"] {
+  transform: rotateX(68deg) rotateZ(9deg);
+}
+
+html.technical-page .orbit-scene.orbit-mode-true-3d .orbit-ring[data-orbit="2"] {
+  transform: rotateX(60deg) rotateZ(-11deg);
+}
+
+html.technical-page .orbit-scene.orbit-mode-true-3d .orbit-ring[data-orbit="3"] {
+  transform: rotateX(54deg) rotateZ(16deg);
+}
+
+html.technical-page .orbit-scene.orbit-mode-true-3d .orbit-planet {
+  transform-style: preserve-3d;
+}

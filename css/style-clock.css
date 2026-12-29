@@ -1,96 +1,179 @@
 @scope (html.index-page) {
 .clock {
-    width: 30rem;
-    height: 30rem;
-    border: 10px solid #000;
-    box-shadow: -4px -4px 10px rgba(67, 67, 67, 0.5),
-                inset 4px 4px 10px rgba(0, 0, 0, 0.5),
-                inset -4px -4px 10px rgba(67, 67, 67, 0.5),
-                4px 4px 10px rgba(0, 0, 0, 0.3);
-    border-radius: 50%;
-    position: relative;
-    padding: 2rem;
+  width: 30rem;
+  height: 30rem;
+  border: 10px solid #000;
+  box-shadow: -4px -4px 10px rgba(67, 67, 67, 0.5),
+        inset 4px 4px 10px rgba(0, 0, 0, 0.5),
+        inset -4px -4px 10px rgba(67, 67, 67, 0.5),
+        4px 4px 10px rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  position: relative;
+  padding: 2rem;
 }
 
 .outer-clock-face {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 100%;
-    box-shadow: -4px -4px 10px rgba(67, 67, 67, 0.5),
-        inset 4px 4px 10px rgba(0, 0, 0, 0.5),
-        inset -4px -4px 10px rgba(67, 67, 67, 0.5),
-        4px 4px 10px rgba(0, 0, 0, 0.3);
-    background: #000;
-    overflow: hidden;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 100%;
+  box-shadow: -4px -4px 10px rgba(67, 67, 67, 0.5),
+    inset 4px 4px 10px rgba(0, 0, 0, 0.5),
+    inset -4px -4px 10px rgba(67, 67, 67, 0.5),
+    4px 4px 10px rgba(0, 0, 0, 0.3);
+  background: #000;
+  overflow: hidden;
 }
 
 .inner-clock-face {
-    position: absolute;
-    top: 10%;
-    left: 10%;
-    width: 80%;
-    height: 80%;
-    background: #012b2a;
-    border-radius: 100%;
-    box-shadow: -4px -4px 10px rgba(67, 67, 67, 0.5),
-        inset 4px 4px 10px rgba(0, 0, 0, 0.5),
-        inset -4px -4px 10px rgba(67, 67, 67, 0.5),
-        4px 4px 10px rgba(0, 0, 0, 0.3);
-    z-index: 1;
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  background: #012b2a;
+  border-radius: 100%;
+  box-shadow: -4px -4px 10px rgba(67, 67, 67, 0.5),
+    inset 4px 4px 10px rgba(0, 0, 0, 0.5),
+    inset -4px -4px 10px rgba(67, 67, 67, 0.5),
+    4px 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 1;
 }
 
 .center-circle {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    background: #000;
-    box-shadow: -4px -4px 10px rgba(67, 67, 67, 0.5),
-        inset 4px 4px 10px rgba(0, 0, 0, 0.5),
-        inset -4px -4px 10px rgba(67, 67, 67, 0.5),
-        4px 4px 10px rgba(0, 0, 0, 0.3);
-    transform: translate(-50%, -50%);
-    z-index: 12;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: -4px -4px 10px rgba(67, 67, 67, 0.5),
+    inset 4px 4px 10px rgba(0, 0, 0, 0.5),
+    inset -4px -4px 10px rgba(67, 67, 67, 0.5),
+    4px 4px 10px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%);
+  z-index: 12;
 }
 
 .hand {
-    width: 50%;
-    height: 5px;
-    background: #e6e6e6;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform-origin: 0% 50%;
-    transform: rotate(90deg);
-    transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1);
+  width: 50%;
+  height: 5px;
+  background: #e6e6e6;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0% 50%;
+  transform: rotate(90deg);
+  transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1);
 }
 
 .hour-hand {
-    width: 32%;
-    height: 4px;
-    z-index: 10;
+  width: 32%;
+  height: 4px;
+  z-index: 10;
 }
 
 .min-hand {
-    height: 3px;
-    width: 47%;
-    z-index: 10;
+  height: 3px;
+  width: 47%;
+  z-index: 10;
 }
 
 .second-hand {
-    background: #d66c17;
-    width: 45%;
-    height: 2px;
+  background: #d66c17;
+  width: 45%;
+  height: 2px;
 }
 
 @media (max-width: 768px) {
-    .clock {
-        width: 20rem;
-        height: 20rem;
-    }
+  .clock {
+    width: 20rem;
+    height: 20rem;
+  }
+}
+}
+
+@scope (html.technical-page) {
+.orbit-clock.clock {
+  border: 8px solid #000;
+  box-shadow: -3px -3px 8px rgba(67, 67, 67, 0.5),
+        inset 3px 3px 8px rgba(0, 0, 0, 0.5),
+        inset -3px -3px 8px rgba(67, 67, 67, 0.5),
+        3px 3px 8px rgba(0, 0, 0, 0.3);
+  border-radius: 50%;
+  position: relative;
+  padding: 1rem;
+}
+
+.orbit-clock .outer-clock-face {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 100%;
+  box-shadow: -3px -3px 8px rgba(67, 67, 67, 0.5),
+    inset 3px 3px 8px rgba(0, 0, 0, 0.5),
+    inset -3px -3px 8px rgba(67, 67, 67, 0.5),
+    3px 3px 8px rgba(0, 0, 0, 0.3);
+  background: #000;
+  overflow: hidden;
+}
+
+.orbit-clock .inner-clock-face {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  background: #012b2a;
+  border-radius: 100%;
+  box-shadow: -3px -3px 8px rgba(67, 67, 67, 0.5),
+    inset 3px 3px 8px rgba(0, 0, 0, 0.5),
+    inset -3px -3px 8px rgba(67, 67, 67, 0.5),
+    3px 3px 8px rgba(0, 0, 0, 0.3);
+  z-index: 1;
+}
+
+.orbit-clock .center-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #000;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+}
+
+.orbit-clock .hand {
+  width: 50%;
+  height: 3px;
+  background: #e6e6e6;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: 0% 50%;
+  transform: rotate(90deg);
+  transition-timing-function: cubic-bezier(0.1, 2.7, 0.58, 1);
+}
+
+.orbit-clock .hour-hand {
+  width: 32%;
+  height: 3px;
+  z-index: 10;
+}
+
+.orbit-clock .min-hand {
+  height: 2px;
+  width: 47%;
+  z-index: 10;
+}
+
+.orbit-clock .second-hand {
+  background: #d66c17;
+  width: 45%;
+  height: 1.5px;
 }
 }
 
