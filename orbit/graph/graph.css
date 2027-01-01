@@ -1,28 +1,22 @@
-html.technical-page .orbit-scene.orbit-mode-graph .graph-links-layer {
+html.technical-page .orbit-scene.orbit-mode-graph .graph-orbits-layer {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
 
-html.technical-page .orbit-scene.orbit-mode-graph .graph-link {
+html.technical-page .orbit-scene.orbit-mode-graph .graph-orbit {
+  fill: none;
+  stroke: rgba(214, 108, 23, 0.58);
+  stroke-width: 2;
   stroke-linecap: round;
 }
 
-html.technical-page .orbit-scene.orbit-mode-graph .graph-link-center {
-  stroke: rgba(230, 230, 230, 0.35);
-  stroke-width: 1.2;
-}
-
-html.technical-page .orbit-scene.orbit-mode-graph .graph-link-triangle {
-  stroke: rgba(214, 108, 23, 0.46);
-  stroke-width: 1.8;
-}
-
 html.technical-page .orbit-scene.orbit-mode-graph .graph-node {
-  box-shadow: 0 0 0 2px rgba(230, 230, 230, 0.5), 0 0 18px rgba(214, 108, 23, 0.3);
+  box-shadow: 0 0 0 2px rgba(230, 230, 230, 0.58), 0 0 18px rgba(214, 108, 23, 0.32);
+  transform-origin: center;
 }
 
 html.technical-page .orbit-scene.orbit-mode-graph .graph-node:hover,
 html.technical-page .orbit-scene.orbit-mode-graph .graph-node:focus-visible {
-  box-shadow: 0 0 0 3px rgba(230, 230, 230, 0.88), 0 0 24px rgba(214, 108, 23, 0.48);
+  box-shadow: 0 0 0 3px rgba(230, 230, 230, 0.92), 0 0 24px rgba(214, 108, 23, 0.52);
 }

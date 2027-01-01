@@ -28,14 +28,14 @@
             <h2 id="orbitHeading">Planetary Project Display</h2>
             <p>
                 Select a mode and click a planet to open a project popup with links, description, and preview.
-                Inner planets orbit at the second-hand rate, middle planets at the minute-hand rate,
-                and outer planets at the hour-hand rate.
+                Flat Orbit preserves the original clock-based rings. 3D Orbit tilts three equal
+                atomic paths through the center, with every project completing a two-minute cycle.
             </p>
 
             <section class="orbit-controls" aria-label="Orbit controls">
                 <div class="mode-toggle" role="radiogroup" aria-label="Orbit visualization mode">
                     <button type="button" data-orbit-mode="flat" role="radio" aria-checked="true">Flat Orbit</button>
-                    <button type="button" data-orbit-mode="graph" role="radio" aria-checked="false">Graph (Beta)</button>
+                    <button type="button" data-orbit-mode="graph" role="radio" aria-checked="false">3D Orbit</button>
                 </div>
                 <button id="orbitPauseBtn" type="button" aria-pressed="false">Pause Orbit Motion</button>
             </section>
@@ -86,6 +86,6 @@
         </section>
     </main>
 
-    <script type="module" src="orbit/orbit.js?v=20261229-wave2"></script>
+    <script type="module" src="orbit/orbit.js?v=20270101-3d-orbit"></script>
 </body>
 </html>

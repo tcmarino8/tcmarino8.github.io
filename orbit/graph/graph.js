@@ -1,127 +1,116 @@
-import { buildOrbitMeta, createPlanetButton, groupByOrbit } from '../shared/renderer-utils.js';
+import { buildOrbitMeta, createPlanetButton, groupByOrbit, layoutAngles, normalizeAngle } from '../shared/renderer-utils.js';
 
-function computeTriangleVertices(centerX, centerY, radius, rotationDegrees) {
-  return [0, 1, 2].map((vertexIndex) => {
-    const angleDegrees = (rotationDegrees - 90) + (vertexIndex * 120);
-    const radians = angleDegrees * (Math.PI / 180);
-    return {
-      x: centerX + (Math.cos(radians) * radius),
-      y: centerY + (Math.sin(radians) * radius)
-    };
-  });
+const PLANE_ROTATIONS = {
+  1: 0,
+  2: 120,
+  3: 240
+};
+
+const PLANE_PHASES = {
+  1: 0,
+  2: 40,
+  3: 80
+};
+
+const DEPTH_SPEED_WEIGHT = 0.6;
+
+function rotatePoint(x, y, rotationDegrees) {
+  const radians = rotationDegrees * (Math.PI / 180);
+  const cosine = Math.cos(radians);
+  const sine = Math.sin(radians);
+
+  return {
+    x: (x * cosine) - (y * sine),
+    y: (x * sine) + (y * cosine)
+  };
 }
 
-function slotForNode(orbitNodeCount, nodeIndex) {
-  if (orbitNodeCount === 1) {
-    return 0;
-  }
-
-  if (orbitNodeCount === 2) {
-    return [0, 2][nodeIndex % 2];
-  }
-
-  return nodeIndex % 3;
+function depthWarpedAngle(angleDegrees, bottomAngleDegrees) {
+  const radians = angleDegrees * (Math.PI / 180);
+  const bottomRadians = bottomAngleDegrees * (Math.PI / 180);
+  const offsetRadians = radians - bottomRadians;
+  const warpedRadians = bottomRadians + offsetRadians + (DEPTH_SPEED_WEIGHT * Math.sin(offsetRadians));
+  return normalizeAngle(warpedRadians * (180 / Math.PI));
 }
 
 export function createGraphRenderer(sceneElement, projects, onSelectProject) {
   const groupedProjects = groupByOrbit(projects);
-  const allNodes = [...groupedProjects[1], ...groupedProjects[2], ...groupedProjects[3]];
-
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.classList.add('graph-links-layer');
+  svg.classList.add('graph-orbits-layer');
   sceneElement.appendChild(svg);
 
-  const triangleEdges = [];
-  const centerSpokes = new Map();
+  const planes = [1, 2, 3].map((orbitNumber) => {
+    const ellipse = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+    ellipse.classList.add('graph-orbit');
+    ellipse.dataset.orbit = String(orbitNumber);
+    svg.appendChild(ellipse);
 
-  [1, 2, 3].forEach((orbitNumber) => {
-    for (let edgeIndex = 0; edgeIndex < 3; edgeIndex += 1) {
-      const edge = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      edge.classList.add('graph-link', 'graph-link-triangle');
-      edge.dataset.orbit = String(orbitNumber);
-      svg.appendChild(edge);
-      triangleEdges.push({ orbitNumber, edgeIndex, edge });
-    }
+    return { orbitNumber, ellipse };
   });
 
-  allNodes.forEach((project) => {
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.classList.add('graph-link', 'graph-link-center');
-    svg.appendChild(line);
-    centerSpokes.set(project.id, line);
-  });
+  const nodes = [1, 2, 3].flatMap((orbitNumber) => (
+    groupedProjects[orbitNumber].map((project) => {
+      const button = createPlanetButton(project, onSelectProject);
+      button.classList.add('graph-node');
+      button.dataset.orbit = String(orbitNumber);
+      sceneElement.appendChild(button);
 
-  const nodes = allNodes.map((project) => {
-    const button = createPlanetButton(project, onSelectProject);
-    button.classList.add('graph-node');
-    button.dataset.orbit = String(project.orbit);
-    sceneElement.appendChild(button);
-
-    return {
-      id: project.id,
-      orbit: project.orbit,
-      button,
-      x: 0,
-      y: 0
-    };
-  });
+      return {
+        project,
+        orbitNumber,
+        button
+      };
+    })
+  ));
 
   function render(angles) {
     const meta = buildOrbitMeta(sceneElement);
+    const orbitRadius = meta.minSide * 0.43;
+    const depthRadius = meta.minSide * 0.18;
 
     svg.setAttribute('viewBox', `0 0 ${meta.width} ${meta.height}`);
     svg.setAttribute('width', String(meta.width));
     svg.setAttribute('height', String(meta.height));
 
-    const verticesByOrbit = new Map();
-
-    [1, 2, 3].forEach((orbitNumber) => {
-      const radius = meta.radii[orbitNumber - 1] + (orbitNumber * 6);
-      const rotation = angles[orbitNumber] * 0.45;
-      const vertices = computeTriangleVertices(meta.centerX, meta.centerY, radius, rotation);
-      verticesByOrbit.set(orbitNumber, vertices);
-    });
-
-    triangleEdges.forEach((entry) => {
-      const vertices = verticesByOrbit.get(entry.orbitNumber);
-      if (!vertices) {
-        return;
-      }
-
-      const from = vertices[entry.edgeIndex];
-      const to = vertices[(entry.edgeIndex + 1) % 3];
-      entry.edge.setAttribute('x1', String(from.x));
-      entry.edge.setAttribute('y1', String(from.y));
-      entry.edge.setAttribute('x2', String(to.x));
-      entry.edge.setAttribute('y2', String(to.y));
+    planes.forEach(({ orbitNumber, ellipse }) => {
+      ellipse.setAttribute('cx', String(meta.centerX));
+      ellipse.setAttribute('cy', String(meta.centerY));
+      ellipse.setAttribute('rx', String(orbitRadius));
+      ellipse.setAttribute('ry', String(depthRadius));
+      ellipse.setAttribute(
+        'transform',
+        `rotate(${PLANE_ROTATIONS[orbitNumber]} ${meta.centerX} ${meta.centerY})`
+      );
     });
 
     [1, 2, 3].forEach((orbitNumber) => {
-      const orbitNodes = nodes.filter((node) => node.orbit === orbitNumber);
-      const vertices = verticesByOrbit.get(orbitNumber) || [];
+      const orbitNodes = nodes.filter((node) => node.orbitNumber === orbitNumber);
+      const nodeAngles = layoutAngles(orbitNodes.length, normalizeAngle(angles.atomic + PLANE_PHASES[orbitNumber]));
+      const rotationRadians = PLANE_ROTATIONS[orbitNumber] * (Math.PI / 180);
+      const verticalExtent = Math.hypot(
+        orbitRadius * Math.sin(rotationRadians),
+        depthRadius * Math.cos(rotationRadians)
+      );
+      const bottomAngle = Math.atan2(
+        depthRadius * Math.cos(rotationRadians),
+        orbitRadius * Math.sin(rotationRadians)
+      ) * (180 / Math.PI);
 
       orbitNodes.forEach((node, nodeIndex) => {
-        const slot = slotForNode(orbitNodes.length, nodeIndex);
-        const vertex = vertices[slot];
-        if (!vertex) {
-          return;
-        }
+        const angleDegrees = depthWarpedAngle(nodeAngles[nodeIndex], bottomAngle);
+        const angleRadians = angleDegrees * (Math.PI / 180);
+        const localPoint = {
+          x: Math.cos(angleRadians) * orbitRadius,
+          y: Math.sin(angleRadians) * depthRadius
+        };
+        const rotatedPoint = rotatePoint(localPoint.x, localPoint.y, PLANE_ROTATIONS[orbitNumber]);
+        const depth = (rotatedPoint.y / verticalExtent + 1) / 2;
+        const scale = 0.7 + (depth * 2.3);
 
-        node.x = vertex.x;
-        node.y = vertex.y;
-
-        node.button.style.left = `${node.x}px`;
-        node.button.style.top = `${node.y}px`;
-        node.button.style.zIndex = '12';
-        node.button.dataset.triangleSlot = String(slot);
-
-        const spoke = centerSpokes.get(node.id);
-        if (spoke) {
-          spoke.setAttribute('x1', String(meta.centerX));
-          spoke.setAttribute('y1', String(meta.centerY));
-          spoke.setAttribute('x2', String(node.x));
-          spoke.setAttribute('y2', String(node.y));
-        }
+        node.button.style.left = `${meta.centerX + rotatedPoint.x}px`;
+        node.button.style.top = `${meta.centerY + rotatedPoint.y}px`;
+        node.button.style.transform = `translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        node.button.style.zIndex = String(20 + Math.round(depth * 100));
       });
     });
   }

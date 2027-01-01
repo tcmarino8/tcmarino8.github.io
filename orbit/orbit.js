@@ -15,6 +15,7 @@ const state = {
   interactionPause: false,
   projects: [],
   renderer: null,
+  lastAngles: null,
   rafId: null,
   modal: null,
   projectMap: null
@@ -28,7 +29,8 @@ function readAngles(now) {
   return {
     1: (seconds / 60) * 360,
     2: (minutes / 60) * 360,
-    3: (hours / 12) * 360
+    3: (hours / 12) * 360,
+    atomic: ((now.getTime() % 120000) / 120000) * 360
   };
 };
 
@@ -52,21 +54,23 @@ function mountRenderer(sceneElement) {
   state.renderer = rendererFactory(sceneElement, state.projects, (projectId, triggerElement) => {
     state.modal.openModal(projectId, triggerElement);
   });
+  state.lastAngles = null;
 }
 
 function animate(sceneElement, statusElement) {
   const isPaused = state.paused || state.interactionPause;
 
+  if (state.renderer && (!isPaused || !state.lastAngles)) {
+    state.lastAngles = readAngles(new Date());
+    state.renderer.render(state.lastAngles);
+  }
+
   if (state.renderer && !isPaused) {
-    const angles = readAngles(new Date());
-    state.renderer.render(angles);
-    statusElement.textContent = `${state.mode === 'graph' ? 'Graph (Beta)' : 'Flat'} mode. Animation running.`;
+    statusElement.textContent = `${state.mode === 'graph' ? '3D Orbit' : 'Flat'} mode. Animation running.`;
   } else if (state.renderer) {
-    const angles = readAngles(new Date());
-    state.renderer.render(angles);
     statusElement.textContent = state.interactionPause
-      ? `${state.mode === 'graph' ? 'Graph (Beta)' : 'Flat'} mode. Motion paused for selection.`
-      : `${state.mode === 'graph' ? 'Graph (Beta)' : 'Flat'} mode. Animation paused.`;
+      ? `${state.mode === 'graph' ? '3D Orbit' : 'Flat'} mode. Motion paused for selection.`
+      : `${state.mode === 'graph' ? '3D Orbit' : 'Flat'} mode. Animation paused.`;
   }
 
   state.rafId = requestAnimationFrame(() => animate(sceneElement, statusElement));
@@ -240,8 +244,10 @@ async function initOrbit() {
       return;
     }
 
-    const angles = readAngles(new Date());
-    state.renderer.render(angles);
+    if (!state.paused && !state.interactionPause) {
+      state.lastAngles = readAngles(new Date());
+      state.renderer.render(state.lastAngles);
+    }
   });
 }
 

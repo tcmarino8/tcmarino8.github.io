@@ -52,11 +52,12 @@ Keep `index.html` in the configured publishing root and commit the asset folders
 - Ensure script and stylesheet references remain correct when renaming/moving files.
 
 ### Technical Orbit Showcase
-- `TechnicalProjects.html` now supports two active visualization modes: Flat Orbit and Graph (Beta).
+- `TechnicalProjects.html` now supports two active visualization modes: Flat Orbit and 3D Orbit.
 - Project content comes from `orbit/data/projects.json` (now including WaveTracking OPAL).
 - Active renderer files:
 	- `orbit/flat/flat.js` + `orbit/flat/flat.css`
-- `orbit/graph/graph.js` + `orbit/graph/graph.css` power a Neo4j-inspired connected-node mode.
+	- `orbit/graph/graph.js` + `orbit/graph/graph.css`
+- The 3D mode projects sites onto three equal tilted ellipses. Every project completes a two-minute cycle, scales from 0.7× to 3× to communicate depth, and moves faster in the foreground than in the background.
 - Inactive prototypes kept for future workshop:
 	- `orbit/pseudo-3d/pseudo-3d.js` + `orbit/pseudo-3d/pseudo-3d.css`
 	- `orbit/true-3d/true-3d.js` + `orbit/true-3d/true-3d.css`
@@ -64,11 +65,12 @@ Keep `index.html` in the configured publishing root and commit the asset folders
 	- `orbit/shared/modal.js` + `orbit/shared/modal.css`
 	- `orbit/shared/renderer-utils.js`
 	- `orbit/orbit.css` for page-level orbit layout and controls
-- Orbit speeds are synchronized to clock-like motion:
+- Flat Orbit speeds are synchronized to clock-like motion:
 	- Inner orbit: one revolution every 60 seconds
 	- Middle orbit: one revolution every 60 minutes
 	- Outer orbit: one revolution every 12 hours
 - Preview behavior in modals is configured per project (`preview.type` in JSON). Some external pages may block embedding; image fallback remains available.
+- The implementation contract for the 3D renderer is documented in `docs/3d-orbit-technical-specification.md`.
 - Full implementation and maintenance notes live in `orbit/docs/planetary-projects-display.md`.
 - Neo4j-style graph-inspired brainstorm notes live in `orbit/docs/graph-visualization-brainstorm.md`.
 
@@ -90,5 +92,3 @@ Keep `index.html` in the configured publishing root and commit the asset folders
 
 ### License
 See `LICENSE` for terms.
-
-
